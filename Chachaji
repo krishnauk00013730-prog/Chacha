@@ -1,0 +1,33 @@
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local player = Players.LocalPlayer
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "DragonFruitGui"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player.PlayerGui
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0, 200, 0, 60)
+button.Position = UDim2.new(0.5, -100, 0.8, 0)
+button.BackgroundColor3 = Color3.fromRGB(20, 20, 180)
+button.TextColor3 = Color3.fromRGB(255, 255, 255)
+button.Text = "🐉 Spawn Dragon (West)"
+button.Font = Enum.Font.GothamBold
+button.TextScaled = true
+button.BorderSizePixel = 0
+button.AutoButtonColor = false
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 10)
+corner.Parent = button
+button.Parent = screenGui
+
+button.MouseButton1Click:Connect(function()
+    ReplicatedStorage:WaitForChild("FruitAction"):FireServer("Spawn")
+    button.Text = "✅ Spawned!"
+    button.BackgroundColor3 = Color3.fromRGB(0, 120, 0)
+    task.wait(1)
+    button.Text = "🐉 Spawn Dragon (West)"
+    button.BackgroundColor3 = Color3.fromRGB(20, 20, 180)
+end)
